@@ -1,14 +1,13 @@
 class Solution {
 public:
     bool containsDuplicate(vector<int>& nums) {
-        int count =0;
-        sort(nums.begin(),nums.end());
-        for(int i=0; i<nums.size()-1; i++){
-            if(nums[i]==nums[i+1]){
-                count++;
-            }
+        unordered_map<int,int>mp;
+        for(auto num:nums){
+            mp[num]++;
+            if(mp[num]>1) return true;
+            
         }
-        if(count==0) return false;
-        return true;
+        return false;
+        
     }
 };
